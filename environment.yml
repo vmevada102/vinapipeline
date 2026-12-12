@@ -1,0 +1,44 @@
+# Single environment for the whole pipeline (GUI, docking analysis, ligand prep, gnina rescoring).
+#
+#   conda env create -f environment.yml
+#   conda activate vina_pipeline
+#   bash scripts/install_binaries.sh vina            # + "gnina" for the optional rescoring step
+#
+# Everything below comes from conda-forge/bioconda, so nothing is mixed with pip
+# (mixing pip numpy/scipy/rdkit with conda was the cause of the earlier import errors).
+name: vina_pipeline
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.10
+  - tk                    # Tkinter for vina_gui.py
+  # data analysis, figures, reports
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - statsmodels
+  - scikit-bio
+  - umap-learn
+  - networkx
+  - matplotlib
+  - seaborn
+  - plotly
+  - python-kaleido
+  - openpyxl              # Excel report
+  - reportlab             # PDF report
+  - pillow
+  - lxml
+  - tqdm
+  # chemistry and structure
+  - rdkit
+  - meeko                 # ligand -> PDBQT
+  - gemmi
+  - openbabel
+  - biopython
+  - mdanalysis
+  # interaction analysis
+  - plip
+  - prolif
