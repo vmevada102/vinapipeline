@@ -40,6 +40,7 @@ Built for:
 - Best poses and protein–ligand complexes extracted automatically
 - **PLIP** interaction profiling (hydrogen bonds, hydrophobic, π-stacking, π-cation, salt bridges, halogen bonds)
 - **ProLIF** interaction fingerprints
+- **2D interaction maps** (LigPlot-style) of every top-N complex for every receptor: ligand structure in the centre, contacting residues around it, coloured lines by interaction type with distances
 - Residue-wise interaction heatmaps per receptor and per interaction type
 - Interaction fingerprints, consensus interaction score, PCA + k-means clustering of ligands
 
@@ -66,6 +67,7 @@ vinapipeline/
 ├── scripts/
 │   ├── vina_pipeline.sh      # command-line version of the whole pipeline
 │   ├── vina_analysis.py      # rankings, heatmaps, poses, PLIP, ProLIF, Methods/Results text
+│   ├── complex_2d_maps.py    # 2D interaction map (LigPlot-style) of every top complex
 │   ├── analysis_pipeline.py  # integrated ranking, Excel + PDF report
 │   ├── ligand_prepare.py     # SMILES CSV -> PDBQT
 │   ├── gnina_rescoring.py    # optional gnina rescoring
@@ -166,6 +168,14 @@ python scripts/ligand_prepare.py -i input -o ligands --yes
 
 (or use the *Ligand prep* tab). Example: `sample_files/ligand_input/sample_smiles.csv`.
 
+### 2D interaction maps
+
+Created automatically after the analysis step (CLI and GUI). To redo them only:
+
+```bash
+python scripts/complex_2d_maps.py --out my_results
+```
+
 ### gnina rescoring (optional)
 
 ```bash
@@ -188,6 +198,7 @@ or use the *gnina* tab of the GUI. Run docking first; gnina rescored results are
 ├── top_N/<receptor>/          # best poses and protein–ligand complexes
 ├── interactions/              # PLIP and ProLIF tables, fingerprints, PCA clusters
 │   └── figures/               # residue interaction heatmaps
+├── maps_2d/<receptor>/        # <ligand>_2D_map.png/.svg for each top-N complex + overview sheet
 ├── final_ranking/             # final_integrated_ranking.csv, final_report.xlsx,
 │   └── figures/               # Docking_Report.pdf, Figure1–6
 └── ml_results/<receptor>/     # gnina: All_Results.csv, High_Confidence.csv, plots
@@ -228,4 +239,4 @@ If you use this pipeline, please cite the tools it builds on:
 ## 👤 Author
 
 Department of Biosciences, Veer Narmad South Gujarat University (VNSGU), Surat.
-Issues and suggestions: use the repository's Issues page.
+and School of Forensic Science, National Forensic Sciences University, Gandhinagar
